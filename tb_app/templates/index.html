@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TB Detection System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #111;
+            width: 900px;
+            max-width: 95%;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #00e5ff;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .upload-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            background: #222;
+            color: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            width: 70%;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: #00e5ff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+        .report-link {
+            text-align: center;
+            margin-top: 12px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .report-link a {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 22px;
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid #00e5ff;
+            transition: 0.3s;
+        }
+
+        .report-link a:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .prediction {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        .confidence {
+            font-size: 18px;
+            margin-top: 5px;
+            color: #90ee90;
+        }
+
+        .warning {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #ffcccb;
+            text-align: center;
+        }
+
+        @media(max-width: 700px) {
+            .results {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>TB Detection System</h1>
+    <div class="subtitle">
+        AI-based Chest X-ray Tuberculosis Screening
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="upload-box">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Analyze X-ray</button>
+    </form>
+
+    {% if prediction %}
+    <div class="results">
+
+        <div class="card">
+            <h3>Uploaded X-ray</h3>
+            <img src="{{ url_for('static', filename=img_name) }}">
+        </div>
+
+        <div class="card">
+            <h3>Prediction Result</h3>
+            <div class="prediction">
+                Result: <b>{{ prediction }}</b>
+            </div>
+            <div class="confidence">
+                Confidence: {{ "%.2f"|format(confidence) }}%
+            </div>
+        </div>
+
+        {% if gradcam_name %}
+        <div class="card">
+            <h3>Grad-CAM Visualization</h3>
+            <img src="{{ url_for('static', filename=gradcam_name) }}">
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="report-link">
+        <a href="{{ url_for('download_report') }}">Download Medical Report PDF</a>
+        <a href="{{ url_for('metrics') }}">View Model Metrics</a>
+    </div>
+
+    <div class="warning">
+        ⚠ This system is for screening purposes only and is not a medical diagnosis.
+    </div>
+    {% endif %}
+    {% if error %}
+    <p style="color:red; font-size:18px;">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

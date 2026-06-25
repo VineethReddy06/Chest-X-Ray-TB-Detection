@@ -1,0 +1,1 @@
+{"metrics": {"accuracy": 0.99, "precision_tb": 1.0, "recall_tb": 0.99, "f1_tb": 0.99, "specificity_normal": 1.0}, "cm": [[108, 0], [6, 633]]}

@@ -1,0 +1,35 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Python ML artifacts
+*.pth
+*.pt
+*.onnx
+
+# Datasets and generated assets
+Data/
+dataset/
+final_dataset/
+
+# App-generated files
+tb_app/static/*.pdf
+tb_app/static/*.jpg
+tb_app/static/*.jpeg
+tb_app/static/*.png
